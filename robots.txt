@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aketa-hula.com/sitemap.xml

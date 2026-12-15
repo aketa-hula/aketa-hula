@@ -1,0 +1,121 @@
+// 写真を大きく見る（ギャラリーとチラシ）
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.thumbs a, a.flyer'));
+  if(!links.length)return;
+  var lb=document.querySelector('dialog.lb');
+  if(!lb){lb=document.createElement('dialog');lb.className='lb';lb.setAttribute('aria-label','写真');
+    lb.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><button class="prev" type="button" aria-label="前の写真">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="next" type="button" aria-label="次の写真">›</button>';
+    document.body.appendChild(lb);}
+  if(typeof lb.showModal!=='function')return; // 古いブラウザは普通に画像を開く
+  var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cur=0;
+  function show(i){cur=(i+links.length)%links.length;var a=links[cur];img.src=a.getAttribute('href');img.alt=(a.querySelector('img')||{}).alt||'';cap.textContent=a.dataset.cap||'';}
+  links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);lb.showModal();});});
+  lb.querySelector('.x').onclick=function(){lb.close();};
+  lb.querySelector('.prev').onclick=function(){show(cur-1);};
+  lb.querySelector('.next').onclick=function(){show(cur+1);};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  var hide=links.length<2;lb.querySelector('.prev').hidden=hide;lb.querySelector('.next').hidden=hide;
+})();
+// いま見ている年を年タブで光らせる
+(function(){
+  var tabs=document.querySelectorAll('.years a');if(!tabs.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+e.target.id;t.classList.toggle('on',on);if(on&&t.scrollIntoView)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.clientWidth/2;});}});},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.year').forEach(function(s){io.observe(s);});
+})();
+
+// 見えてきたら、ふわっと出す
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var els=document.querySelectorAll('.head,.live-in>*,.greet-in>*,.stats li,.miles li,.area,.fam,.teacher,.comp,.timeline li,.note,.banner');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){
+    var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;
+    el.style.transitionDelay=Math.min(sib,5)*90+'ms';
+    el.classList.add('rv');io.observe(el);
+  });
+})();
+
+/* ===== 12-15 WordPress版で決めた動き ===== */
+/* 「軌跡」の帯：大会の写真8枚＋ステージの写真5枚を、6秒ごとにフェードで入れかえる */
+(function(){
+  var sec=document.querySelector('.history[data-bg]'); if(!sec) return;
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+  var a,b; try{a=JSON.parse(sec.getAttribute('data-bg'));b=JSON.parse(sec.getAttribute('data-bg2')||'[]');}catch(e){return;}
+  var urls=shuffle(shuffle(a).slice(0,8).concat(shuffle(b).slice(0,5)));
+  if(!urls.length) return;
+  var box=document.createElement('div'); box.className='bgs'; box.setAttribute('aria-hidden','true');
+  sec.insertBefore(box,sec.firstChild);
+  var imgs=urls.map(function(u){var i=new Image();i.alt='';i.decoding='async';i.dataset.src=u;box.appendChild(i);return i;});
+  function load(k){var i=imgs[k];if(i&&!i.getAttribute('src'))i.src=i.dataset.src;}
+  load(0);load(1); imgs[0].classList.add('on');
+  var n=0;
+  setInterval(function(){
+    if(document.hidden) return;
+    var next=(n+1)%imgs.length; load(next);
+    if(!imgs[next].complete||!imgs[next].naturalWidth) return;
+    imgs[n].classList.remove('on'); imgs[next].classList.add('on'); n=next; load((n+1)%imgs.length);
+  },6000);
+})();
+
+/* トップの写真をフェードで入れかえる（ホーム・プロフィール共通）
+   ・2枚目からは開くたびにランダムな順番（ホーム）
+   ・次の写真だけ先に読みこむ／準備ができてから切りかえる
+   ・消えていく写真も、寄っていく動きを止めない */
+(function(){
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+  function slideshow(sec, firstSel, cls, rnd){
+    var first=sec.querySelector(firstSel); if(!first) return;
+    var urls; try{urls=JSON.parse(sec.getAttribute('data-slides'));}catch(e){return;}
+    if(!urls.length) return;
+    if(rnd) shuffle(urls);
+    var imgs=[first], at=first;
+    urls.forEach(function(u){
+      var i=new Image(); i.className=cls; i.alt=''; i.decoding='async'; i.dataset.src=u;
+      at.parentNode.insertBefore(i, at.nextSibling); at=i; imgs.push(i);
+    });
+    function load(k){ var i=imgs[k]; if(i && !i.getAttribute('src') && i.dataset.src) i.src=i.dataset.src; }
+    function zoom(el){ el.classList.remove('z'); void el.offsetWidth; el.classList.add('z'); }
+    function show(el){ zoom(el); if(el===first) el.classList.remove('off'); else el.classList.add('on'); }
+    function hide(el){ if(el===first) el.classList.add('off'); else el.classList.remove('on'); }
+    zoom(first); load(1);
+    var n=0, busy=false;
+    setInterval(function(){
+      if(document.hidden || busy) return;
+      var next=(n+1)%imgs.length, el=imgs[next];
+      load(next);
+      if(!el.complete || !el.naturalWidth) return;
+      busy=true;
+      var ready = el.decode ? el.decode().catch(function(){}) : Promise.resolve();
+      ready.then(function(){
+        requestAnimationFrame(function(){
+          show(el); hide(imgs[n]); n=next; busy=false;
+          load((n+1)%imgs.length);
+        });
+      });
+    },7000);
+  }
+  var hero=document.querySelector('.hero[data-slides]');
+  if(hero) slideshow(hero, '.hero-bg', 'hero-bg slide', true);
+  var ph=document.querySelector('.phero[data-slides]');
+  if(ph) slideshow(ph, ':scope > img', 'slide', false);
+})();
+/* 12-16 タブレット・スマホ：お問い合わせの背景をスクロールに合わせてゆっくり動かす */
+(function(){
+  var mq=window.matchMedia('(hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 760px)');
+  var el=document.querySelector('.contact'); if(!el) return;
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    if(!mq.matches){ el.style.removeProperty('--py'); return; }
+    var r=el.getBoundingClientRect(), vh=window.innerHeight;
+    if(r.bottom<0||r.top>vh) return;
+    var p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2); // -1〜1
+    p=Math.max(-1,Math.min(1,p));
+    el.style.setProperty('--py',(p*r.height*0.15).toFixed(1)+'px');
+  }
+  function req(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  upd();
+})();

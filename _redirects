@@ -1,0 +1,4 @@
+# 今のWixサイトと同じアドレス（/profile など）でも開けるようにする
+/profile  /profile.html  200
+/gallery  /gallery.html  200
+/liko     /liko.html     200

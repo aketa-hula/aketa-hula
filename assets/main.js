@@ -58,6 +58,21 @@
   },6000);
 })();
 
+/* 12-16 写真の順番：ランダム。ただし同じ衣装（グループ）の写真は続けない（最後→最初も） */
+window.akOrder=function(items, firstGroup){
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+  for(var t=0;t<300;t++){
+    var rest=shuffle(items.slice()), out=[], last=firstGroup||null, ok=true;
+    while(rest.length){
+      var k=-1; for(var i=0;i<rest.length;i++){ if(rest[i].g!==last){k=i;break;} }
+      if(k<0){ok=false;break;}
+      var it=rest.splice(k,1)[0]; out.push(it); last=it.g;
+    }
+    var start=firstGroup||(out[0]&&out[0].g);
+    if(ok && (!out.length || out[out.length-1].g!==start)) return out;
+  }
+  return shuffle(items.slice());
+};
 /* トップの写真をフェードで入れかえる（ホーム・プロフィール共通）
    ・2枚目からは開くたびにランダムな順番（ホーム）
    ・次の写真だけ先に読みこむ／準備ができてから切りかえる
@@ -68,7 +83,8 @@
     var first=sec.querySelector(firstSel); if(!first) return;
     var urls; try{urls=JSON.parse(sec.getAttribute('data-slides'));}catch(e){return;}
     if(!urls.length) return;
-    if(rnd) shuffle(urls);
+    if(urls[0] && typeof urls[0]==='object') urls=window.akOrder(urls, sec.getAttribute('data-first-group')).map(function(o){return o.u;});
+    else if(rnd) shuffle(urls);
     var imgs=[first], at=first;
     urls.forEach(function(u){
       var i=new Image(); i.className=cls; i.alt=''; i.decoding='async'; i.dataset.src=u;
@@ -118,4 +134,33 @@
   window.addEventListener('scroll',req,{passive:true});
   window.addEventListener('resize',req);
   upd();
+})();
+
+/* 12-16 プロフィール：もーらな・心音天舞の写真スライド（同じ衣装が続かないランダム順） */
+(function(){
+  var box=document.querySelector('.kslide[data-slides]'); if(!box) return;
+  var items; try{items=JSON.parse(box.getAttribute('data-slides'));}catch(e){return;}
+  items=window.akOrder(items);
+  var figs=items.map(function(o){
+    var f=document.createElement('figure'); f.className='ks';
+    var im=new Image(); im.alt=''; im.decoding='async'; im.dataset.src=o.u;
+    f.appendChild(im); box.appendChild(f); return f;
+  });
+  function load(k){ var f=figs[k]; if(!f) return; var im=f.firstChild; if(!im.getAttribute('src')){ im.src=im.dataset.src; f.style.setProperty('--bg','url("'+o(im.dataset.src)+'")'); } }
+  function o(u){ return new URL(u, location.href).href.replace(/"/g,'%22'); }
+  load(0); load(1); figs[0].classList.add('on');
+  var n=0, busy=false, started=false;
+  function step(){
+    if(document.hidden || busy) return;
+    var next=(n+1)%figs.length, im=figs[next].firstChild; load(next);
+    if(!im.complete || !im.naturalWidth) return;
+    busy=true;
+    (im.decode?im.decode().catch(function(){}):Promise.resolve()).then(function(){
+      requestAnimationFrame(function(){ figs[next].classList.add('on'); figs[n].classList.remove('on'); n=next; busy=false; load((n+1)%figs.length); });
+    });
+  }
+  // 画面に入ってから動かしはじめる
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es,ob){ if(es[0].isIntersecting && !started){ started=true; setInterval(step,5000); ob.disconnect(); } },{rootMargin:'200px'}).observe(box);
+  } else { setInterval(step,5000); }
 })();

@@ -2,3 +2,8 @@
 /profile  /profile.html  200
 /gallery  /gallery.html  200
 /liko     /liko.html     200
+# Wix時代のイベント・チケットのページ → HOMEの30周年ライブへ
+/event-ticket  /#live  301
+/event         /#live  301
+/ticket        /#live  301
+/events        /#live  301

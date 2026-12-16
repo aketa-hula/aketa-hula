@@ -144,8 +144,25 @@ window.akOrder=function(items, firstGroup){
   var figs=items.map(function(o){
     var f=document.createElement('figure'); f.className='ks';
     var im=new Image(); im.alt=''; im.decoding='async'; im.dataset.src=o.u;
+    if(o.f){ f.classList.add('tall'); f._f=o.f; } // 12-16 縦写真は余白なし・顔のアップ（f＝顔の位置x,y と拡大率）
     f.appendChild(im); box.appendChild(f); return f;
   });
+  // 縦写真：枠いっぱいに広げて、顔が真ん中に来るように位置と拡大を決める
+  function fit(){
+    var bw=box.clientWidth, bh=box.clientHeight; if(!bw) return;
+    figs.forEach(function(f){
+      if(!f._f) return; var im=f.firstChild, nw=im.naturalWidth||933, nh=im.naturalHeight||1400;
+      var v=Math.min(1, bh*nw/(bw*nh)); // 縦のうち見えている割合
+      var fx=f._f[0], fy=f._f[1], z=f._f[2]||1;
+      var p=v>=1?0.5:Math.max(0,Math.min(1,(fy-v/2)/(1-v)));
+      var oy=v>=1?fy:(fy-p*(1-v))/v; // 枠の中での顔の高さ
+      im.style.objectPosition=(fx*100)+'% '+(p*100)+'%';
+      im.style.transformOrigin=(fx*100)+'% '+(oy*100)+'%';
+      im.style.transform=z>1?'scale('+z+')':'';
+    });
+  }
+  fit(); addEventListener('resize',fit);
+  figs.forEach(function(f){ if(f._f) f.firstChild.addEventListener('load',fit); });
   function load(k){ var f=figs[k]; if(!f) return; var im=f.firstChild; if(!im.getAttribute('src')){ im.src=im.dataset.src; f.style.setProperty('--bg','url("'+o(im.dataset.src)+'")'); } }
   function o(u){ return new URL(u, location.href).href.replace(/"/g,'%22'); }
   load(0); load(1); figs[0].classList.add('on');

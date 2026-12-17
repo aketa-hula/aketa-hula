@@ -216,7 +216,7 @@ window.akOrder=function(items, firstGroup){
   setTimeout(function(){ try{ op.querySelector('.op-enter').focus({preventScroll:true}); }catch(e){} }, 3200);
 })();
 
-// 12-17 サイトを見ているあいだは「最後に見た時刻」を更新（30分以上はなれてから来たら、またオープニング）
+// 12-17 サイトを見ているあいだは「最後に見た時刻」を更新（10分以上はなれてから来たら、またオープニング）
 (function(){ try{ if(!document.documentElement.classList.contains('op')) localStorage.setItem('akOpening2', Date.now()); }catch(e){} })();
 
 // 12-17 オープニングの季節の演出（月ごと＋クリスマス・お正月）。月は ?date=2027-04-01 で試せる

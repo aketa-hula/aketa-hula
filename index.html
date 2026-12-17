@@ -6,7 +6,7 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Hauʻoli’s Masako Aketa Hula Studio","alternateName":["ハウオリーズ","緋田雅子フラスタジオ"],"url":"https://aketa-hula.com/"},{"@context":"https://schema.org","@type":"DanceGroup","name":"Hauʻoli’s Masako Aketa Hula Studio","url":"https://aketa-hula.com/","logo":"https://aketa-hula.com/assets/images/icon-192.png","image":"https://aketa-hula.com/assets/images/photos/hero-stage.jpg","telephone":"086-231-2314","email":"info@aketa-hula.com","address":{"@type":"PostalAddress","postalCode":"700-0822","addressRegion":"岡山県","addressLocality":"岡山市北区","streetAddress":"表町3丁目18-52 吉本ビル4階","addressCountry":"JP"}}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Great+Vibes&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=1797477380060"><script>(function(){try{var q=/[?&]opening/.test(location.search),t=+localStorage.getItem('akOpening')||0;if(q||Date.now()-t>864e5)document.documentElement.classList.add('op');}catch(e){}})();</script></head><body>
+<link rel="stylesheet" href="assets/style.css?v=1797478495848"><script>(function(){try{var q=/[?&]opening/.test(location.search),t=localStorage.getItem('akOpening');if(q||t!==new Date().toDateString())document.documentElement.classList.add('op');}catch(e){}})();</script></head><body>
 <div id="opening" role="dialog" aria-modal="true" aria-label="Welcome">
 <div class="op-bg" aria-hidden="true"><i style="background-image:url(assets/images/photos/hero-stage.jpg);background-position:center 35%"></i><i style="background-image:url(assets/images/photos/op-red.jpg);background-position:center 35%"></i><i style="background-image:url(assets/images/photos/stage-07.jpg);background-position:center 35%"></i><i style="background-image:url(assets/images/photos/op-masako.jpg);background-position:58% 30%"></i><i style="background-image:url(assets/images/photos/stage-12.jpg);background-position:center 35%"></i></div><div class="op-fern" aria-hidden="true"></div>
 <div class="op-in"><img class="op-logo" src="assets/images/logo.png" alt="" width="270" height="256">
@@ -15,6 +15,10 @@
 <p class="op-lead">to the world of Hauʻoli’s Hula</p>
 <p class="op-name">Since 1996 · Okayama</p>
 <button type="button" class="op-enter">ENTER</button></div>
+<script>(function(){try{var m=/[?&]date=([0-9]{4})-([0-9]{2})-([0-9]{2})/.exec(location.search),d=m?new Date(+m[1],m[2]-1,+m[3]):new Date(),M=d.getMonth()+1,D=d.getDate(),t,a,l;
+if(M===12&&D===25){t='Merry<br>Christmas';a='Mele Kalikimaka';l='from Hauʻoli’s Hula';}
+else if(M===1){var f=new Date(d.getFullYear(),0,1).getDay(),sei=1+((8-f)%7)+7;if(D<=sei){t='Happy<br>New Year';a='Hauʻoli Makahiki Hou';l='from Hauʻoli’s Hula';}}
+if(t){var o=document.getElementById('opening');o.querySelector('.op-title').innerHTML=t;o.querySelector('.op-title').classList.add('op-season');o.querySelector('.op-aloha').textContent=a;o.querySelector('.op-lead').textContent=l;o.setAttribute('aria-label',t.replace('<br>',' '));if(M===12){var sa=document.createElement('img');sa.className='op-santa';sa.src='assets/images/santa.gif';sa.alt='';sa.setAttribute('aria-hidden','true');o.insertBefore(sa,o.querySelector('.op-in'));var sn=document.createElement('div');sn.className='op-snow';sn.setAttribute('aria-hidden','true');for(var i=0;i<60;i++){var f=document.createElement('i'),z=2+Math.random()*5;f.style.cssText='left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.45+Math.random()*.5)+';animation-duration:'+(7+Math.random()*9)+'s,'+(3+Math.random()*3)+'s;animation-delay:-'+(Math.random()*14)+'s,-'+(Math.random()*3)+'s';sn.appendChild(f);}o.insertBefore(sn,sa);}}}catch(e){}})();</script>
 <p class="op-foot">Hauʻoli’s Masako Aketa Hula Studio</p>
 <button type="button" class="op-skip">Skip</button></div>
 <a class="skip" href="#main">本文へ</a>
@@ -64,4 +68,4 @@
 <div class="f-info"><p>〒700-0822<br>岡山県岡山市北区表町3丁目18-52 吉本ビル4階</p><p><a href="tel:086-231-2314">086-231-2314</a><br><a href="mailto:info@aketa-hula.com">info@aketa-hula.com</a></p></div>
 <div class="f-sns"><a href="https://lin.ee/ZGzFsCc">公式LINE</a><a href="https://www.facebook.com/Hauolis-Masako-Aketa-Hula-Studio-872020306239822">Facebook</a><a href="https://www.youtube.com/channel/UCYhUMM0M0nRSGu-4N86rjpw">YouTube</a><a href="https://www.instagram.com/aketamasako/">Instagram</a></div>
 </div><p class="copy">© Hauʻoli’s Masako Aketa Hula Studio</p></footer>
-<script src="assets/main.js?v=1797477380060"></script></body></html>
+<script src="assets/main.js?v=1797478495848"></script></body></html>

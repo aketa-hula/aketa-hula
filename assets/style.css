@@ -576,3 +576,15 @@ html.op #opening{align-items:flex-end}
 .op-aloha{margin-top:12px}
 .op-bg::after{background:linear-gradient(to bottom,rgba(5,22,16,.15) 0%,rgba(5,22,16,.25) 40%,rgba(5,22,16,.85) 72%,rgba(5,22,16,.95) 100%)}
 @media (max-width:700px){.op-bg i{background-position-y:15%!important}.op-in{padding-bottom:70px}.op-name{margin-bottom:20px}}
+/* 12-17 クリスマス・お正月の言葉（2行） */
+.op-title.op-season{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:.1em;text-indent:.1em}
+/* 12-17 クリスマスだけ：サンタが横切る */
+.op-santa{position:absolute;top:clamp(40px,9vh,90px);left:0;width:clamp(170px,30vw,320px);height:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transform:translateX(-110%);animation:opSanta 13s linear 1.2s infinite}
+@keyframes opSanta{0%{transform:translate(-110%,0)}15%{transform:translate(15vw,-14px)}30%{transform:translate(40vw,6px)}45%{transform:translate(65vw,-10px)}60%{transform:translate(90vw,4px)}64%,100%{transform:translate(110vw,0)}}
+@media (prefers-reduced-motion:reduce){.op-santa{display:none}}
+/* 12-17 クリスマスだけ：雪 */
+.op-snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.op-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation-name:opSnow,opSway;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+@keyframes opSnow{to{top:105%}}
+@keyframes opSway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.op-snow{display:none}}

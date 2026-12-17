@@ -188,7 +188,7 @@ window.akOrder=function(items, firstGroup){
   var done=false;
   function close(){
     if(done) return; done=true;
-    try{ localStorage.setItem('akOpening', Date.now()); }catch(e){}
+    try{ localStorage.setItem('akOpening', new Date().toDateString()); }catch(e){}
     op.classList.add('out');
     setTimeout(function(){ document.documentElement.classList.remove('op'); op.remove(); }, 1100);
   }

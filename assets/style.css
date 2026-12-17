@@ -760,3 +760,6 @@ html.op #opening.pop{-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y
 #opening .op-ny{animation-delay:4.4s!important}
 #opening .op-santa{animation-delay:3s}
 @media (prefers-reduced-motion:reduce){#opening *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* 12-17 iPhoneでロゴが白い四角になる不具合の対策：ロゴはぼかし（filter）を動かさず、透明度と位置だけで浮き上がる */
+@keyframes opRiseLogo2{0%{opacity:0;transform:translateY(30px) scale(.9)}100%{opacity:1;transform:none}}
+#opening .op-logo{filter:none;animation:opRiseLogo2 2.6s cubic-bezier(.22,.61,.36,1) 1.4s forwards}

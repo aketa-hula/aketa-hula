@@ -588,3 +588,138 @@ html.op #opening{align-items:flex-end}
 @keyframes opSnow{to{top:105%}}
 @keyframes opSway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.op-snow{display:none}}
+/* 12-17 お正月だけ：花火と金色のきらきら */
+.op-fws{position:absolute;inset:0;z-index:1;pointer-events:none}
+.op-fw{position:absolute;width:0;height:0}
+.op-fw i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px 1px currentColor;opacity:0;animation:opFw 5.4s cubic-bezier(.15,.7,.3,1) infinite}
+@keyframes opFw{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(1)}2%{opacity:1}30%{opacity:.9;transform:rotate(var(--a)) translateX(var(--r)) scale(.8)}45%,100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--r) * 1.12)) scale(.3)}}
+.op-gold i{background:#f3cf6b;box-shadow:0 0 6px rgba(243,207,107,.9);border-radius:2px}
+@media (prefers-reduced-motion:reduce){.op-fws{display:none}}
+/* 12-17 お正月だけ：獅子舞（左下）と門松（右下） */
+.op-ny{position:absolute;bottom:clamp(30px,6vh,60px);width:clamp(110px,15vw,190px);height:auto;z-index:2;pointer-events:none;opacity:0;animation:opUp 1.2s ease 2.2s forwards;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.op-shishimai{left:clamp(0px,4vw,70px)}
+.op-kadomatsu{right:clamp(0px,4vw,70px)}
+@media (max-width:700px){.op-ny{width:92px;bottom:36px}.op-shishimai{left:-8px}.op-kadomatsu{right:-6px}}
+.op-ny{width:clamp(130px,17vw,210px)}
+@media (max-width:700px){.op-ny{width:100px;bottom:58px}}
+/* 12-17 獅子舞が下を歩く（ENTERボタンの後ろを通る・門松の手前で折り返す） */
+.op-in{z-index:3}
+.op-shishimai{left:-2%;animation:opUp 1.2s ease 2.2s forwards,opWalk 16s ease-in-out 3s infinite alternate,opHop .55s ease-in-out 3s infinite alternate}
+@keyframes opWalk{0%{left:-2%}100%{left:calc(96% - 2 * clamp(130px,17vw,210px))}}
+@keyframes opHop{from{translate:0 0;rotate:-3deg}to{translate:0 -7px;rotate:3deg}}
+@media (max-width:700px){.op-shishimai{left:-8px}@keyframes opWalk{0%{left:-8px}100%{left:calc(100% - 190px)}}}
+@media (prefers-reduced-motion:reduce){.op-shishimai{animation:none;opacity:1}}
+.op-enter{background:rgba(7,28,21,.88)}
+/* 12-17 季節の演出（月ごと） */
+.op-fall{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.op-fall span{position:absolute;top:-40px;animation:opSnow linear infinite}
+.op-fall img{display:block;height:auto;opacity:.9;animation:opTumble ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+@keyframes opTumble{0%{transform:translateX(-22px) rotate(-40deg)}100%{transform:translateX(22px) rotate(160deg)}}
+.op-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.op-rain i{position:absolute;top:-40px;width:1.5px;background:linear-gradient(rgba(200,225,255,0),rgba(210,230,255,.85));transform:rotate(12deg);animation:opRain linear infinite}
+@keyframes opRain{to{top:105%;margin-left:-60px}}
+.op-umb{left:auto;right:clamp(4px,6vw,90px);width:clamp(70px,9vw,110px)!important;bottom:clamp(70px,13vh,130px)!important;animation:opUp 1.2s ease 2.2s forwards,opSway2 3s ease-in-out 3s infinite alternate!important}
+.op-frog{right:clamp(14px,7vw,110px);width:clamp(60px,7vw,90px)!important;animation:opUp 1.2s ease 2.2s forwards,opFrog 2.4s ease-in-out 3s infinite!important}
+@keyframes opFrog{0%,60%,100%{translate:0 0}70%{translate:0 -22px}80%{translate:0 0}}
+@keyframes opSway2{from{rotate:-6deg}to{rotate:6deg}}
+.op-sun{width:clamp(80px,10vw,130px)!important;transform-origin:50% 100%;animation:opUp 1.2s ease 2.2s forwards,opSway2 3.4s ease-in-out 3s infinite alternate!important}
+.op-sun1{left:clamp(0px,4vw,70px)}
+.op-sun2{right:clamp(0px,4vw,70px);animation-delay:2.2s,4.6s!important}
+@media (max-width:700px){.op-umb{right:4px;width:64px!important;bottom:118px!important}.op-frog{right:16px;width:54px!important}.op-sun{width:72px!important}.op-sun1{left:2px}.op-sun2{right:2px}}
+.op-frog{width:clamp(80px,9vw,115px)!important}
+@media (max-width:700px){.op-frog{right:6px;width:76px!important}}
+/* 6月の雨をやさしく（細く・少なく・ゆっくり・ななめを弱く） */
+.op-rain i{width:1px;border-radius:1px;transform:rotate(6deg);background:linear-gradient(rgba(220,235,255,0),rgba(225,238,255,.7))}
+@keyframes opRain{to{top:105%;margin-left:-25px}}
+/* 7〜9月：スイカ割りをする猫（右下） */
+.op-cat{right:clamp(0px,4vw,70px);width:clamp(150px,17vw,220px)!important;animation:opUp 1.2s ease 2.2s forwards!important}
+@media (max-width:700px){.op-cat{right:0;width:118px!important}}
+@media (max-width:700px){.op-cat{width:132px!important;right:-4px}}
+/* 7〜9月：左下でハイビスカスとプルメリアがくるくる・ふわふわ */
+.op-flowers{left:clamp(0px,4vw,70px);width:clamp(150px,17vw,220px)!important;aspect-ratio:150/104}
+.op-fl{position:absolute;height:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));animation:opSpin 9s linear infinite,opFloat 3.2s ease-in-out infinite alternate}
+.op-fl0{width:46%;left:4%;top:30%}
+.op-fl1{width:34%;left:46%;top:44%;animation-duration:11s,2.7s;animation-direction:reverse,alternate}
+.op-fl2{width:28%;left:30%;top:0;animation-duration:13s,3.6s}
+.op-fl3{width:26%;left:70%;top:8%;animation-duration:10s,3s;animation-direction:reverse,alternate}
+@keyframes opSpin{to{rotate:360deg}}
+@keyframes opFloat{from{translate:0 4px}to{translate:0 -10px}}
+@media (max-width:700px){.op-flowers{left:2px;width:126px!important}}
+/* 7〜9月：お花の後ろでヤシの木がゆらゆら */
+.op-palm{position:absolute;left:8%;bottom:0;width:62%;height:auto;transform-origin:40% 100%;animation:opPalm 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+@keyframes opPalm{from{rotate:-4deg}to{rotate:5deg}}
+.op-palm{width:92%;left:-6%}@media (max-width:700px){.op-palm{width:84%;left:-16%}}
+/* 12〜2月：左下に雪だるま（ゆらゆら） */
+.op-snowman{left:clamp(6px,5vw,80px);width:clamp(80px,9vw,115px)!important;transform-origin:50% 100%;animation:opUp 1.2s ease 2.2s forwards,opSway2 3.2s ease-in-out 3s infinite alternate!important}
+@media (max-width:700px){.op-snowman{left:10px;width:66px!important}}
+/* 6月：カエルが下をぴょんぴょん跳ねて行ったり来たり（ENTERボタンの後ろを通る） */
+.op-frog{right:auto;left:calc(96% - clamp(80px,9vw,115px));animation:opUp 1.2s ease 2.2s forwards,opFrogGo 18s ease-in-out 3s infinite alternate,opFrogHop .9s ease-out 3s infinite!important}
+@keyframes opFrogGo{0%{left:calc(96% - clamp(80px,9vw,115px))}100%{left:3%}}
+@keyframes opFrogHop{0%{translate:0 0;scale:1.06 .94}35%{translate:0 -30px;scale:.96 1.05}70%{translate:0 0;scale:1 1}85%{scale:1.08 .92}100%{translate:0 0;scale:1 1}}
+@media (max-width:700px){.op-frog{right:auto;left:calc(100% - 82px)}@keyframes opFrogGo{0%{left:calc(100% - 82px)}100%{left:4px}}}
+/* 6月：左下であじさいがふわふわ */
+.op-ajisai{left:clamp(0px,4vw,70px);width:clamp(150px,17vw,220px)!important;aspect-ratio:150/100}
+.op-aj{position:absolute;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));transform-origin:50% 90%;animation:opFloat 3.4s ease-in-out infinite alternate,opSway2 4.2s ease-in-out infinite alternate}
+.op-aj0{width:62%;left:0;top:18%}
+.op-aj1{width:52%;left:44%;top:30%;animation-duration:2.9s,3.6s}
+.op-aj2{width:44%;left:26%;top:-6%;animation-duration:3.8s,4.8s}
+@media (max-width:700px){.op-ajisai{left:0;width:124px!important}}
+/* 10・11月：お月見（満月・月見だんご・すすき） */
+.op-moon{position:absolute;z-index:1;pointer-events:none;top:clamp(30px,7vh,70px);right:clamp(20px,8vw,140px);width:clamp(90px,12vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe0 0%,#fbe79a 45%,#f2cf62 100%);box-shadow:0 0 40px 12px rgba(255,226,130,.45),0 0 110px 40px rgba(255,214,110,.18);opacity:0;animation:opIn 2s ease .6s forwards,opMoon 4s ease-in-out 2.6s infinite alternate}
+.op-moon::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 58%,rgba(210,170,70,.35) 0 9%,transparent 10%),radial-gradient(circle at 40% 66%,rgba(210,170,70,.28) 0 6%,transparent 7%),radial-gradient(circle at 66% 34%,rgba(210,170,70,.25) 0 5%,transparent 6%)}
+@keyframes opMoon{from{box-shadow:0 0 34px 10px rgba(255,226,130,.38),0 0 100px 34px rgba(255,214,110,.14)}to{box-shadow:0 0 50px 16px rgba(255,226,130,.55),0 0 130px 50px rgba(255,214,110,.24)}}
+.op-tsuki{left:clamp(0px,3vw,60px);width:clamp(170px,19vw,240px)!important;aspect-ratio:170/120}
+.op-dango{position:absolute;left:22%;bottom:0;width:56%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.op-sus{position:absolute;bottom:0;height:auto;transform-origin:30% 100%;animation:opSus 3.6s ease-in-out infinite alternate}
+.op-sus1{left:-4%;width:40%}
+.op-sus2{right:-6%;width:34%;animation-duration:4.3s;animation-delay:-1.2s}
+@keyframes opSus{from{rotate:-5deg}to{rotate:6deg}}
+@media (max-width:700px){.op-moon{width:74px;right:18px;top:46px}.op-tsuki{left:0;width:132px!important}}
+.op-sus1{width:50%;left:-10%}.op-sus2{width:44%;right:-10%}
+.op-sus{filter:drop-shadow(0 0 3px rgba(255,240,200,.35))}
+@media (max-width:700px){.op-tsuki{width:150px!important}.op-moon{top:64px}}
+/* 3月：下で菜の花がゆらゆら・キラキラが降る */
+.op-sparkle{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.op-sparkle i{position:absolute;top:-20px;background:radial-gradient(circle,#fff 0 18%,#fff6c4 30%,rgba(255,240,170,0) 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation-name:opSnow,opTwinkle;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+@keyframes opTwinkle{from{opacity:.25;scale:.6;rotate:0deg}to{opacity:1;scale:1.15;rotate:45deg}}
+.op-nano{left:0;right:0;width:auto!important;height:clamp(110px,17vh,170px);bottom:0!important}
+.op-nn{position:absolute;bottom:-6px;height:100%;width:auto;transform-origin:50% 100%;animation:opSus 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.op-nn0{left:-2%}.op-nn1{left:12%;height:82%;animation-duration:4.1s;animation-delay:-1s}
+.op-nn2{right:12%;height:86%;animation-duration:3.8s;animation-delay:-2s}.op-nn3{right:-2%;animation-duration:4.4s;animation-delay:-.6s}
+@media (max-width:700px){.op-nano{height:112px}.op-nn1{left:20%;height:70%}.op-nn2{right:20%;height:72%}}
+@media (prefers-reduced-motion:reduce){.op-sparkle{display:none}}
+.op-foot{z-index:3}
+.op-sparkle i{background:radial-gradient(circle,#fff 0 22%,#fff3b0 40%,rgba(255,236,150,.2) 75%)}
+/* 3月：ひな人形（左下）・菜の花・モンシロチョウ */
+.op-hina{left:clamp(4px,5vw,90px);width:clamp(150px,17vw,220px)!important;bottom:clamp(26px,5vh,50px)!important;z-index:2}
+.op-nano .op-nn0{left:-2%}
+.op-bflys{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:2;pointer-events:none}
+.op-bf{position:absolute;left:0;top:0;animation:opBf0 16s ease-in-out infinite}
+.op-bf img{display:block;width:clamp(26px,3vw,38px);height:auto;animation:opBfBob 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.op-bf1{animation-name:opBf1;animation-duration:19s;animation-delay:-6s}
+.op-bf2{animation-name:opBf2;animation-duration:14s;animation-delay:-3s}
+.op-bf2 img{width:clamp(22px,2.4vw,30px)}
+@keyframes opBfBob{from{translate:0 -4px;rotate:-8deg}to{translate:0 5px;rotate:8deg}}
+@keyframes opBf0{0%{left:8%;top:40%}20%{left:28%;top:10%}40%{left:46%;top:46%}60%{left:66%;top:14%}80%{left:84%;top:50%}100%{left:8%;top:40%}}
+@keyframes opBf1{0%{left:88%;top:20%}25%{left:62%;top:55%}50%{left:30%;top:18%}75%{left:12%;top:58%}100%{left:88%;top:20%}}
+@keyframes opBf2{0%{left:20%;top:62%}33%{left:52%;top:28%}66%{left:78%;top:64%}100%{left:20%;top:62%}}
+@media (max-width:700px){.op-hina{left:2px;width:128px!important;bottom:40px!important}.op-bflys{height:36%}}
+@media (max-width:700px){.op-hina{bottom:60px!important;width:120px!important}}
+/* 4月：チューリップ（下）＋モンシロチョウ ／ 5月：こいのぼりがヒラヒラ */
+.op-koi{left:clamp(6px,5vw,90px);bottom:clamp(30px,6vh,60px)!important;width:clamp(170px,20vw,260px)!important;height:clamp(230px,36vh,340px)}
+.op-pole{position:absolute;left:0;bottom:0;width:5px;height:100%;border-radius:3px;background:linear-gradient(90deg,#d9c39a,#a8875a)}
+.op-pole::before{content:"";position:absolute;left:-5px;top:-10px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c4,#e0b030)}
+.op-k{position:absolute;left:5px;height:auto;transform-origin:0 50%;animation:opKoi 1.6s ease-in-out infinite alternate}
+.op-k3{top:2%;width:70%;animation-duration:1.3s}
+.op-k0{top:15%;width:92%}
+.op-k1{top:32%;width:80%;animation-delay:-.5s}
+.op-k2{top:47%;width:68%;animation-delay:-1s}
+@keyframes opKoi{0%{transform:rotate(4deg) skewY(-3deg) scaleY(.9) scaleX(.96)}50%{transform:rotate(-2deg) skewY(4deg) scaleY(1.05)}100%{transform:rotate(6deg) skewY(-5deg) scaleY(.92) scaleX(1)}}
+@media (max-width:700px){.op-koi{left:8px;bottom:64px!important;width:130px!important;height:200px}}
+/* こいのぼりは右上の空に（文字にかからないように）。棒は右、こいは左へ泳ぐ */
+.op-koi{left:auto;right:clamp(10px,6vw,110px);top:clamp(50px,9vh,90px);bottom:auto!important;width:clamp(190px,22vw,280px)!important;height:clamp(160px,24vh,230px);scale:-1 1}
+@media (max-width:700px){.op-koi{left:auto;right:10px;top:56px;bottom:auto!important;width:135px!important;height:120px}}
+/* こいのぼりは小さくして右下に */
+.op-koi{top:auto;bottom:clamp(30px,6vh,60px)!important;right:clamp(6px,5vw,90px);width:clamp(140px,14vw,180px)!important;height:clamp(130px,17vh,170px)}
+.op-koi .op-pole{height:100%}
+@media (max-width:700px){.op-koi{top:auto;bottom:58px!important;right:6px;width:100px!important;height:96px}}

@@ -199,7 +199,7 @@ window.akOrder=function(items, firstGroup){
   }
   function close(pop){
     if(done) return; done=true;
-    try{ sessionStorage.setItem('akOpening','1'); }catch(e){}
+    try{ localStorage.setItem('akOpening2', Date.now()); }catch(e){}
     if(pop && !calm){
       var r=op.querySelector('.op-enter').getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
       op.style.setProperty('--x',x+'px'); op.style.setProperty('--y',y+'px');
@@ -215,6 +215,9 @@ window.akOrder=function(items, firstGroup){
   document.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); close(true); } else if(e.key==='Escape') close(false); });
   setTimeout(function(){ try{ op.querySelector('.op-enter').focus({preventScroll:true}); }catch(e){} }, 3200);
 })();
+
+// 12-17 サイトを見ているあいだは「最後に見た時刻」を更新（30分以上はなれてから来たら、またオープニング）
+(function(){ try{ if(!document.documentElement.classList.contains('op')) localStorage.setItem('akOpening2', Date.now()); }catch(e){} })();
 
 // 12-17 オープニングの季節の演出（月ごと＋クリスマス・お正月）。月は ?date=2027-04-01 で試せる
 (function(){

@@ -569,3 +569,10 @@ html.op #opening{display:flex;position:fixed;inset:0;z-index:1000;align-items:ce
 .op-logo{display:block;margin:0 auto;width:clamp(120px,17vw,170px);height:auto;filter:drop-shadow(0 8px 22px rgba(0,0,0,.6));opacity:0;transform:scale(.85);animation:opIn 1.4s cubic-bezier(.2,.7,.2,1) .8s forwards}
 @media (max-height:640px){.op-logo{width:100px}}
 .op-foot{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,36px);margin:0;padding:0 16px;font-family:var(--latin);font-weight:700;font-size:clamp(.72rem,1.8vw,.9rem);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;animation:opUp 1.2s ease 3.4s forwards}
+/* 12-17 ロゴと文字を下に寄せて、後ろの写真の顔にかからないように */
+html.op #opening{align-items:flex-end}
+.op-in{padding-bottom:clamp(64px,11vh,110px)}
+.op-logo{width:clamp(84px,11vw,120px)}
+.op-aloha{margin-top:12px}
+.op-bg::after{background:linear-gradient(to bottom,rgba(5,22,16,.15) 0%,rgba(5,22,16,.25) 40%,rgba(5,22,16,.85) 72%,rgba(5,22,16,.95) 100%)}
+@media (max-width:700px){.op-bg i{background-position-y:15%!important}.op-in{padding-bottom:70px}.op-name{margin-bottom:20px}}

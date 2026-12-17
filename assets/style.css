@@ -723,3 +723,25 @@ html.op #opening{align-items:flex-end}
 .op-koi{top:auto;bottom:clamp(30px,6vh,60px)!important;right:clamp(6px,5vw,90px);width:clamp(140px,14vw,180px)!important;height:clamp(130px,17vh,170px)}
 .op-koi .op-pole{height:100%}
 @media (max-width:700px){.op-koi{top:auto;bottom:58px!important;right:6px;width:100px!important;height:96px}}
+/* 12-17 ENTERで「パーン」：はじける光＋ボタンのところから丸い穴が広がってHPが現れる */
+@property --hole{syntax:'<length>';inherits:false;initial-value:0px}
+html.op #opening.pop{-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent var(--hole),#000 calc(var(--hole) + 2px));mask:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent var(--hole),#000 calc(var(--hole) + 2px));animation:opHole .85s cubic-bezier(.7,0,.25,1) .08s forwards}
+@keyframes opHole{to{--hole:160vmax}}
+#opening.pop .op-in,#opening.pop .op-foot{transition:transform .45s ease-out,opacity .35s ease-out;transform:scale(1.12);opacity:0}
+#opening.pop .op-enter{animation:none;transform:scale(1.4);opacity:0;transition:transform .25s ease-out,opacity .25s}
+.op-burst{position:fixed;z-index:1001;width:0;height:0;pointer-events:none}
+.op-burst i{position:absolute;left:0;top:0;border-radius:50%;translate:-50% -50%;box-shadow:0 0 10px 2px rgba(255,236,170,.8);animation:opPop .9s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes opPop{0%{transform:rotate(var(--a)) translateX(0) scale(1.4);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(.3);opacity:0}}
+.op-ring{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid rgba(255,230,150,.95);box-shadow:0 0 24px rgba(255,220,120,.8),inset 0 0 18px rgba(255,220,120,.6);animation:opRing .8s cubic-bezier(.1,.7,.3,1) forwards}
+.op-ring2{border-width:2px;border-color:rgba(255,255,255,.8);animation-delay:.1s;animation-duration:1s;opacity:0}
+@keyframes opRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(18);opacity:0}}
+.op-flash{position:absolute;left:0;top:0;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,240,190,.9) 25%,rgba(255,220,130,0) 70%);animation:opFlash .5s ease-out forwards}
+@keyframes opFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.2);opacity:0}}
+/* 2月：バレンタイン（下でハートとチョコがふわふわ） */
+.op-val{position:absolute;left:0;right:0;bottom:clamp(30px,5vh,56px);height:120px;z-index:2;pointer-events:none}
+.op-v{position:absolute;height:auto;translate:-50% 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation-name:opValF,opValR;animation-timing-function:ease-in-out,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:alternate,alternate}
+@keyframes opValF{from{transform:translateY(4px)}to{transform:translateY(-14px)}}
+@keyframes opValR{from{rotate:-10deg}to{rotate:10deg}}
+@media (min-width:701px){.op-v{scale:1.35}}
+@media (max-width:700px){.op-val{bottom:52px;height:100px}}
+@media (max-width:700px){.op-v:nth-child(3),.op-v:nth-child(5),.op-v:nth-child(6),.op-v:nth-child(8){display:none}}

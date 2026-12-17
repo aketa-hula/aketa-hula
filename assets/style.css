@@ -532,3 +532,40 @@ footer.site::before{content:"";position:absolute;inset:0;z-index:-1;pointer-even
 /* 2026-12-16 スライドの縦写真は余白なしで顔のアップ（位置と拡大は main.js） */
 .kslide .ks.tall::before{display:none}
 .kslide .ks.tall img{object-fit:cover}
+
+/* 2026-12-17 オープニング画面（HOMEだけ・1日1回）黒ベース・後ろで舞台写真が動く・英語 */
+#opening{display:none}
+html.op{overflow:hidden}
+html.op #opening{display:flex;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;overflow:hidden;background:#071c15;color:#fff;text-align:center;transition:opacity 1.1s ease,visibility 0s linear 1.1s}
+#opening.out{opacity:0;visibility:hidden}
+.op-bg{position:absolute;inset:0;opacity:0;animation:opBg 2s ease .1s forwards}
+.op-bg i{position:absolute;inset:-6% -12%;background:center 35%/cover no-repeat;opacity:0;animation:opSlide 25s linear infinite}
+.op-bg i:nth-child(2){animation-delay:5s}
+.op-bg i:nth-child(3){animation-delay:10s}
+.op-bg i:nth-child(4){animation-delay:15s}
+.op-bg i:nth-child(5){animation-delay:20s}
+.op-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,22,16,.45),rgba(5,22,16,.82) 78%)}
+.op-fern{position:absolute;left:0;right:0;bottom:0;height:34%;background:url(images/fern-header.webp) center bottom/auto 100% repeat-x;opacity:0;transform:translateY(40%);animation:opFern 2.6s cubic-bezier(.2,.7,.2,1) .5s forwards}
+.op-in{position:relative;padding:20px 24px}
+.op-photo{width:clamp(140px,19vw,200px);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 14px 14px;overflow:hidden;box-shadow:0 0 0 5px rgba(7,28,21,.6),0 0 0 6px rgba(216,180,95,.75),0 24px 44px -18px rgba(0,0,0,.7);opacity:0;transform:translateY(18px) scale(.96);animation:opIn 1.5s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.op-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.op-aloha{margin:20px 0 0;font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1;color:var(--gold2);opacity:0;animation:opUp 1.1s ease 1.6s forwards}
+.op-title{margin:4px 0 2px;font-family:var(--latin);font-weight:800;font-size:clamp(2.3rem,7vw,3.8rem);line-height:1.1;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:#fff;opacity:0;animation:opUp 1.2s ease 2s forwards}
+.op-lead{margin:0;font-family:var(--latin);font-weight:600;font-size:clamp(.85rem,2.3vw,1.05rem);letter-spacing:.12em;color:rgba(255,255,255,.88);opacity:0;animation:opUp 1.2s ease 2.4s forwards}
+.op-name{margin:12px 0 26px;font-family:var(--latin);font-weight:700;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);opacity:0;animation:opUp 1.2s ease 2.7s forwards}
+.op-enter{font:700 .9rem/1 var(--latin);letter-spacing:.4em;padding:16px 38px 16px 44px;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(216,180,95,.85);border-radius:999px;cursor:pointer;opacity:0;animation:opUp 1s ease 3.1s forwards,opGlow 2.6s ease-in-out 4.2s infinite;transition:background .3s,color .3s}
+.op-enter:hover,.op-enter:focus-visible{background:var(--gold2);color:#0b2a20;outline:none}
+.op-skip{position:absolute;top:18px;right:18px;font:600 .75rem/1 var(--latin);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);background:none;border:0;padding:10px;cursor:pointer}
+.op-skip:hover{color:#fff;text-decoration:underline}
+@keyframes opBg{to{opacity:1}}
+@keyframes opSlide{0%{opacity:0;transform:translateX(4%) scale(1.04)}5%{opacity:1}20%{opacity:1}26%{opacity:0;transform:translateX(-4%) scale(1.04)}100%{opacity:0;transform:translateX(-4%) scale(1.04)}}
+@keyframes opFern{to{opacity:.3;transform:none}}
+@keyframes opIn{to{opacity:1;transform:none}}
+@keyframes opUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes opGlow{0%,100%{box-shadow:0 0 0 0 rgba(216,180,95,0)}50%{box-shadow:0 0 0 8px rgba(216,180,95,.18)}}
+@media (max-height:640px){.op-photo{width:115px}.op-name{margin-bottom:16px}}
+@media (prefers-reduced-motion:reduce){#opening *{animation-duration:.01s!important;animation-delay:0s!important}.op-bg i:first-child{opacity:1}}
+.op-aloha,.op-title,.op-lead,.op-name{text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.5)}
+.op-logo{display:block;margin:0 auto;width:clamp(120px,17vw,170px);height:auto;filter:drop-shadow(0 8px 22px rgba(0,0,0,.6));opacity:0;transform:scale(.85);animation:opIn 1.4s cubic-bezier(.2,.7,.2,1) .8s forwards}
+@media (max-height:640px){.op-logo{width:100px}}
+.op-foot{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,36px);margin:0;padding:0 16px;font-family:var(--latin);font-weight:700;font-size:clamp(.72rem,1.8vw,.9rem);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;animation:opUp 1.2s ease 3.4s forwards}

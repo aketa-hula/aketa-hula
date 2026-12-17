@@ -181,3 +181,19 @@ window.akOrder=function(items, firstGroup){
     new IntersectionObserver(function(es,ob){ if(es[0].isIntersecting && !started){ started=true; setInterval(step,5000); ob.disconnect(); } },{rootMargin:'200px'}).observe(box);
   } else { setInterval(step,5000); }
 })();
+
+/* 12-17 オープニング画面：ENTER（またはスキップ）で消す。1日1回だけ出す */
+(function(){
+  var op=document.getElementById('opening'); if(!op || !document.documentElement.classList.contains('op')) return;
+  var done=false;
+  function close(){
+    if(done) return; done=true;
+    try{ localStorage.setItem('akOpening', Date.now()); }catch(e){}
+    op.classList.add('out');
+    setTimeout(function(){ document.documentElement.classList.remove('op'); op.remove(); }, 1100);
+  }
+  op.querySelector('.op-enter').addEventListener('click', close);
+  op.querySelector('.op-skip').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key==='Escape') close(); });
+  setTimeout(function(){ try{ op.querySelector('.op-enter').focus({preventScroll:true}); }catch(e){} }, 3200);
+})();

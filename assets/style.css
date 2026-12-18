@@ -763,3 +763,6 @@ html.op #opening.pop{-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y
 /* 12-17 iPhoneでロゴが白い四角になる不具合の対策：ロゴはぼかし（filter）を動かさず、透明度と位置だけで浮き上がる */
 @keyframes opRiseLogo2{0%{opacity:0;transform:translateY(30px) scale(.9)}100%{opacity:1;transform:none}}
 #opening .op-logo{filter:none;animation:opRiseLogo2 2.6s cubic-bezier(.22,.61,.36,1) 1.4s forwards}
+/* 12-18 アクセス解析の説明（フッター） */
+footer.site .ga-note{max-width:760px;margin:28px auto 0;padding:0 20px;font-size:.74rem;line-height:1.8;opacity:.75}
+footer.site .ga-note a{text-decoration:underline}

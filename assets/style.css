@@ -217,7 +217,7 @@ footer.site a{color:#e9efe9}
   .strip{grid-template-columns:repeat(2,1fr)}
   .net{grid-template-columns:repeat(2,1fr);gap:8px}
   .area{padding:12px 8px 10px}.area h3{font-size:1.1rem;margin-bottom:6px}
-  .year{grid-template-columns:1fr;gap:12px}
+  .year{grid-template-columns:1fr;gap:12px;scroll-margin-top:16px}
   .yr{position:static;font-size:2.6rem}
   .thumbs{grid-template-columns:repeat(4,1fr)}
   .teacher{flex-direction:column;align-items:center;text-align:center}

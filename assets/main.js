@@ -19,9 +19,14 @@
 })();
 // いま見ている年を年タブで光らせる
 (function(){
-  var tabs=document.querySelectorAll('.years a');if(!tabs.length||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+e.target.id;t.classList.toggle('on',on);if(on&&t.scrollIntoView)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.clientWidth/2;});}});},{rootMargin:'-45% 0px -50% 0px'});
-  document.querySelectorAll('.year').forEach(function(s){io.observe(s);});
+  var tabs=document.querySelectorAll('.years a'),secs=document.querySelectorAll('.year');if(!tabs.length||!secs.length)return;
+  // タブのすぐ下（上から200px）にかかっている年。大会が1つだけの短い年でも正しく光る
+  var now='',busy=false;
+  function pick(){busy=false;var id=secs[0].id;secs.forEach(function(s){if(s.getBoundingClientRect().top<=200)id=s.id;});
+    if(id===now)return;now=id;
+    tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+id;t.classList.toggle('on',on);if(on)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.clientWidth/2;});}
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(pick);}},{passive:true});
+  addEventListener('load',pick);pick();
 })();
 
 // 見えてきたら、ふわっと出す

@@ -15,7 +15,7 @@
   lb.querySelector('.x').onclick=function(){lb.close();};
   lb.querySelector('.prev').onclick=function(){show(cur-1);};
   lb.querySelector('.next').onclick=function(){show(cur+1);};
-  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+  lb.addEventListener('click',function(e){if(!e.target.closest('button,img'))lb.close();});
   lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
 })();
 // 年のタブ：押すとその年を開いて動く。開いている年が光る

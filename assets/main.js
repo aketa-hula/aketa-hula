@@ -9,30 +9,30 @@
   if(typeof lb.showModal!=='function')return; // 古いブラウザは普通に画像を開く
   var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cur=0;
   function show(i){cur=(i+links.length)%links.length;var a=links[cur];img.src=a.getAttribute('href');img.alt=(a.querySelector('img')||{}).alt||'';cap.textContent=a.dataset.cap||'';}
-  links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);lb.showModal();});});
+  // ギャラリーでは、同じ大会の写真の中だけで前後に動く
+  links.slice().forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var p=a.closest('.thumbs');links=p?[].slice.call(p.querySelectorAll('a')):[a];
+    var hide=links.length<2;lb.querySelector('.prev').hidden=hide;lb.querySelector('.next').hidden=hide;show(links.indexOf(a));lb.showModal();});});
   lb.querySelector('.x').onclick=function(){lb.close();};
   lb.querySelector('.prev').onclick=function(){show(cur-1);};
   lb.querySelector('.next').onclick=function(){show(cur+1);};
   lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
   lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
-  var hide=links.length<2;lb.querySelector('.prev').hidden=hide;lb.querySelector('.next').hidden=hide;
 })();
-// いま見ている年を年タブで光らせる
+// 年のタブ：押すとその年を開いて動く。開いている年が光る
 (function(){
-  var tabs=document.querySelectorAll('.years a'),secs=document.querySelectorAll('.year');if(!tabs.length||!secs.length)return;
-  // タブのすぐ下（上から200px）にかかっている年。大会が1つだけの短い年でも正しく光る
-  var now='',busy=false;
-  function pick(){busy=false;var id=secs[0].id;secs.forEach(function(s){if(s.getBoundingClientRect().top<=200)id=s.id;});
-    if(id===now)return;now=id;
-    tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+id;t.classList.toggle('on',on);if(on)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.clientWidth/2;});}
-  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(pick);}},{passive:true});
-  addEventListener('load',pick);pick();
+  var tabs=[].slice.call(document.querySelectorAll('.years a'));if(!tabs.length)return;
+  function box(t){return document.querySelector(t.getAttribute('href')+'>details');}
+  function mark(t){t.classList.toggle('on',box(t).open);}
+  tabs.forEach(function(t){mark(t);box(t).addEventListener('toggle',function(){mark(t);});
+    t.addEventListener('click',function(){box(t).open=true;mark(t);});});
+  function byHash(){var t=tabs.filter(function(t){return t.getAttribute('href')===location.hash;})[0];if(t&&!box(t).open){box(t).open=true;document.querySelector(location.hash).scrollIntoView();}}
+  addEventListener('hashchange',byHash);byHash();
 })();
 
 // 見えてきたら、ふわっと出す
 (function(){
   if(!('IntersectionObserver' in window))return;
-  var els=document.querySelectorAll('.head,.live-in>*,.greet-in>*,.stats li,.miles li,.area,.fam,.teacher,.comp,.timeline li,.note,.banner');
+  var els=document.querySelectorAll('.head,.live-in>*,.greet-in>*,.stats li,.miles li,.area,.fam,.teacher,.timeline li,.note,.banner');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(el){
     var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;

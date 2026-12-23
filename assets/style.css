@@ -766,3 +766,55 @@ html.op #opening.pop{-webkit-mask:radial-gradient(circle at var(--x,50%) var(--y
 /* 12-18 アクセス解析の説明（フッター） */
 footer.site .ga-note{max-width:760px;margin:28px auto 0;padding:0 20px;font-size:.74rem;line-height:1.8;opacity:.75}
 footer.site .ga-note a{text-decoration:underline}
+
+/* ===== 12-23 ギャラリー：年ごとに開け閉め＋順位の表（案C＋A） ===== */
+.gal{padding-top:20px}
+.gal summary{list-style:none;cursor:pointer}
+.gal summary::-webkit-details-marker{display:none}
+.gal summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.year{display:block;padding:0}
+.year>details>summary{display:flex;align-items:center;gap:16px;padding:18px 4px}
+.yr,.year .yr{position:static;font-size:2.1rem}
+.year>details>summary span{margin-left:auto;color:var(--mute);font-size:.95rem}
+.year>details>summary::after{content:'';width:11px;height:11px;margin:-5px 6px 0 2px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.year>details[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.year>details>summary:hover{background:var(--cream)}
+.comps{grid-template-columns:minmax(0,1fr);gap:12px;padding:4px 0 28px}
+.comp{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.comp>summary{display:grid;grid-template-columns:92px 1fr 14px;gap:18px;align-items:center;padding:14px 18px 14px 14px}
+.comp>summary::after{content:'';width:9px;height:9px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.comp[open]>summary::after{transform:rotate(225deg)}
+.comp>summary>img,.noimg{display:block;width:92px;height:92px;object-fit:cover;border-radius:4px;background:var(--cream)}
+.noimg{background:var(--cream) url(images/icon-192.png) center/54px no-repeat;opacity:.55}
+.comp .date{line-height:1.5}
+.comp h3{margin:2px 0 4px;line-height:1.4}
+.sum{margin:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.9rem;font-weight:700;color:var(--mute);line-height:1.6}
+.sum .g{color:#8a6414}.sum i{font-style:normal;margin-left:3px}
+.sum b{background:var(--forest);color:var(--gold2);padding:0 10px;border-radius:2px}
+.comp .body{padding:4px 18px 20px;border-top:1px solid var(--line)}
+.rk{list-style:none;margin:0 0 18px;padding:0;max-width:760px}
+.rk li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.rk li>b{font-size:.84rem;text-align:center;border-radius:2px;padding:2px 0;background:var(--cream);color:var(--forest)}
+.rk li>b.g{background:#96691a;color:#fff}
+.rk span{display:block}.rk span+span{margin-top:3px}
+.rk small{display:inline-block;color:var(--mute);font-size:.9rem;margin-left:8px}
+.rk .nr{grid-template-columns:1fr}
+.rk .hl{display:block}
+.rk .hl>b{display:block;text-align:left;font-size:.95rem;background:var(--forest);color:var(--gold2);padding:6px 14px}
+.rk .hl span{padding:5px 0 0 14px}
+.comp .thumbs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.comp>summary>img,.comp .thumbs img{object-position:50% 8%}
+.cnt{margin:8px 0 0;font-size:.86rem;color:var(--mute)}
+@media (max-width:760px){
+  .year{scroll-margin-top:44px}
+  .year>details>summary{padding:14px 0}
+  .yr,.year .yr{font-size:1.8rem}
+  .comp>summary{grid-template-columns:68px 1fr 10px;gap:12px;padding:12px 14px 12px 10px}
+  .comp>summary>img,.noimg{width:68px;height:68px}.noimg{background-size:42px}
+  .comp h3{font-size:1.05rem}
+  .comp .body{padding:2px 14px 16px}
+  .rk li{grid-template-columns:62px 1fr;gap:12px}
+  .comp .thumbs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-right:-14px;padding:0 14px 6px 0;-webkit-overflow-scrolling:touch}
+  .comp .thumbs a{flex:0 0 180px;scroll-snap-align:start}
+  .cnt.many::after{content:'　横に動かすと見られます'}
+}

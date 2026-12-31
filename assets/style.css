@@ -850,7 +850,7 @@ footer.site .ga-note a{text-decoration:underline}
 .w-say span{white-space:nowrap}
 .w-say1{flex-direction:column;flex-wrap:nowrap;justify-content:flex-end;align-items:center;font-size:clamp(2.1rem,5.4vw,4.8rem)}
 .w-say1 small{font-size:.5em;letter-spacing:.22em;margin-top:.2em}
-.w-say2{font-size:clamp(1.85rem,3.9vw,3.8rem)}
+.w-say2{flex-direction:column;flex-wrap:nowrap;justify-content:flex-end;align-items:center;font-size:clamp(1.85rem,3.9vw,3.8rem)}
 .w-white{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at 50% 43%,#fffdf8,#fbf4e4);opacity:0;pointer-events:none}
 .wall.wait .w-cam{opacity:0}
 .wall.play .w-cam{animation:wShow .1s linear both 12s,wSettle 3s cubic-bezier(.2,.6,.2,1) both 12s}

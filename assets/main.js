@@ -1,6 +1,6 @@
 // 写真を大きく見る（ギャラリーとチラシ）
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.thumbs a, a.flyer'));
+  var links=[].slice.call(document.querySelectorAll('.thumbs a, a.flyer, a.w-poster'));
   if(!links.length)return;
   var lb=document.querySelector('dialog.lb');
   if(!lb){lb=document.createElement('dialog');lb.className='lb';lb.setAttribute('aria-label','写真');
